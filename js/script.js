@@ -15,13 +15,15 @@ if ('scrollRestoration' in history) {
 
 // Language switching functionality
 const ABOUT_FALLBACK = {
-    en: [
-        "Jr. Game & Narrative Designer focused on creating meaningful player experiences through story, structure, and emotion. I approach design as a dialogue between gameplay and narrative — where every mechanic, choice, and detail serves the story. My work explores how interactive systems can express feeling, consequence, and human complexity.",
-        "I've worked on small independent projects exploring different genres — from mystery and suspense to romance — always with the goal of making players feel something real. My work and collaborations explore emotion, player choice, craft characters that feel alive and world-building through small but meaningful projects developed with engines like Unity, Godot, and Twine. I'm constantly learning, experimenting, and refining my craft, creating experiences where story and gameplay truly connect."
+    "en": [
+        "I’m a Game & Narrative Designer focused on creating immersive interactive experiences where storytelling, gameplay mechanics, and player agency work together. My work spans narrative systems, branching storytelling, worldbuilding, character development, writing, gameplay and puzzle design, as well as creative direction and team leadership.",
+        "I currently lead the design team at Selene Games and direct Smara Bloom, an independent visual novel developed by a multidisciplinary team. These projects allow me to bring narrative and gameplay together while collaborating across disciplines and shaping a cohesive creative vision.",
+        "My passion for video games comes from their ability to make us feel, question, and experience stories through our own decisions. I’m particularly drawn to experiences where mechanics and emotion reinforce one another, and I’m open to professional opportunities and creative collaborations in game development."
     ],
-    es: [
-        "Jr. Game & Narrative Designer enfocado en crear experiencias significativas para los jugadores a través de la historia, la estructura y la emoción. Abordo el diseño como un diálogo entre el gameplay y la narrativa — donde cada mecánica, decisión y detalle sirve a la historia. Mi trabajo explora cómo los sistemas interactivos pueden expresar sentimientos, consecuencias y la complejidad humana.",
-        "He trabajado en pequeños proyectos independientes explorando diferentes géneros — del misterio y el suspense al romance — siempre con el objetivo de hacer sentir algo real a quien juega. Mi trabajo y colaboraciones exploran la emoción, las decisiones del jugador, crear personajes que se sienten vivos y la construcción de mundos a través de proyectos pequeños pero significativos desarrollados con motores como Unity, Godot y Twine. Estoy constantemente aprendiendo, experimentando y refinando mi oficio, creando experiencias donde la historia y el gameplay realmente se conectan."
+    "es": [
+        "Soy Game & Narrative Designer, enfocado en crear experiencias interactivas inmersivas donde la narrativa, las mecánicas y las decisiones del jugador trabajan en conjunto. Mi trabajo abarca sistemas narrativos, narrativa ramificada, construcción de mundos, desarrollo de personajes, escritura, diseño de gameplay y puzles, así como dirección creativa y liderazgo de equipos.",
+        "Actualmente lidero el equipo de diseño de Selene Games y dirijo Smara Bloom, una novela visual independiente desarrollada por un equipo multidisciplinar. Estos proyectos me permiten integrar narrativa y gameplay, colaborar entre disciplinas y dar forma a una visión creativa coherente.",
+        "Mi pasión por los videojuegos nace de su capacidad para hacernos sentir, cuestionar y experimentar historias a través de nuestras propias decisiones. Me interesan especialmente las experiencias en las que las mecánicas y la emoción se refuerzan mutuamente, y estoy abierto a oportunidades profesionales y colaboraciones creativas en el desarrollo de videojuegos."
     ]
 };
 
@@ -180,6 +182,16 @@ class LanguageManager {
                 }
             }
 
+            card.querySelectorAll('[data-project-url]').forEach(anchor => {
+                const url = projectInfo[anchor.dataset.projectUrl];
+                if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
+                    anchor.href = url;
+                    anchor.hidden = false;
+                } else {
+                    anchor.hidden = true;
+                }
+            });
+
             // Update overlay links if provided in JSON
             const linkEn = projectInfo.link?.en || '';
             const linkEs = projectInfo.link?.es || '';
@@ -224,16 +236,15 @@ class LanguageManager {
     }
 
     setAboutParagraphs(paragraphs = []) {
-        const [first = '', second = ''] = paragraphs;
-        const paragraph1 = document.getElementById('about-paragraph-1');
-        const paragraph2 = document.getElementById('about-paragraph-2');
-
-        if (paragraph1 && first) {
-            paragraph1.textContent = first;
-        }
-        if (paragraph2 && second) {
-            paragraph2.textContent = second;
-        }
+        const container = document.querySelector('.about-text-container');
+        if (!container) return;
+        container.replaceChildren(...paragraphs.map((paragraph, index) => {
+            const element = document.createElement('p');
+            element.className = 'about-text';
+            element.id = 'about-paragraph-' + (index + 1);
+            element.textContent = paragraph;
+            return element;
+        }));
     }
 
     applyAboutFallback(lang) {
@@ -247,7 +258,7 @@ class LanguageManager {
 // Tab-based navigation manager
 class NavigationManager {
     constructor() {
-        this.currentSection = 'interactive-fictions';
+        this.currentSection = 'games';
         this.init();
     }
 
@@ -255,7 +266,7 @@ class NavigationManager {
         this.bindEvents();
         this.setupIntersectionObserver();
         // Set initial active section
-        this.switchToSection('interactive-fictions');
+        this.switchToSection('games');
     }
 
     bindEvents() {
@@ -270,6 +281,7 @@ class NavigationManager {
     }
 
     switchToSection(sectionId) {
+        if (!document.getElementById(sectionId) || !Array.from(document.querySelectorAll('.nav-tab')).some(tab => tab.dataset.section === sectionId)) return;
         // Remove active class from all tabs and sections
         document.querySelectorAll('.nav-tab').forEach(tab => {
             tab.classList.remove('active');
@@ -279,7 +291,7 @@ class NavigationManager {
         });
 
         // Add active class to current tab and section
-        const activeTab = document.querySelector(`[data-section="${sectionId}"]`);
+        const activeTab = Array.from(document.querySelectorAll('.nav-tab')).find(tab => tab.dataset.section === sectionId);
         const activeSection = document.getElementById(sectionId);
 
         if (activeTab && activeSection) {
@@ -398,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
             e.preventDefault();
             targetIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
-        } else if (e.key >= '1' && e.key <= '5') {
+        } else if (e.key >= '1' && e.key <= String(Math.min(tabs.length, 9))) {
             e.preventDefault();
             const num = parseInt(e.key) - 1;
             if (num < tabs.length) {
@@ -437,10 +449,9 @@ window.addEventListener('load', () => {
             const sectionId = INITIAL_HASH.substring(1);
             setTimeout(() => {
                 navigationManager.switchToSection(sectionId);
-                history.replaceState(null, null, `#${sectionId}`);
             }, 60);
         } else {
-            navigationManager.switchToSection('interactive-fictions');
+            navigationManager.switchToSection('games');
         }
     }
 });

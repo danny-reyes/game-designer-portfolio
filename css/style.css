@@ -906,3 +906,18 @@ html {
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.3);
 }
+
+/* Featured games */
+.games-grid { grid-template-columns: minmax(0, 760px); }
+.game-card { width: 100%; min-width: 0; }
+.game-card .project-image { height: auto; aspect-ratio: 920 / 430; }
+.game-card .project-image img { display: block; object-fit: contain; }
+.game-links { flex-wrap: wrap; margin-top: 1.25rem; }
+.game-links .project-link[hidden] { display: none; }
+.game-links .project-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (max-width: 768px) {
+    .games-grid { grid-template-columns: minmax(0, 1fr); }
+    .game-card { padding: 1rem; }
+    .game-card .project-info { padding: 1rem 0 0; }
+    .game-links .project-link { padding: 0.55rem 0.75rem; }
+}
