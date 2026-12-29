@@ -156,3 +156,28 @@
 #project-dual-realms .dual-design-note p{margin:0;font-size:.9rem}
 @media(max-width:740px){#project-dual-realms .dual-two{grid-template-columns:1fr;gap:12px}#project-dual-realms .dual-architecture-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}#project-dual-realms .dual-stats{gap:7px}#project-dual-realms .dual-stats>div{padding:10px}#project-dual-realms .dual-stats span{font-size:.72rem}#project-dual-realms .dual-notes{gap:8px}#project-dual-realms .dual-notes article{padding:9px}#project-dual-realms .dual-notes p{font-size:.78rem}#project-dual-realms .dual-doc-grid{grid-template-columns: minmax(90px,130px) minmax(0,1fr);gap:14px}#project-dual-realms .dual-doc-grid .actions{gap:7px}#project-dual-realms .dual-doc-grid .button{padding:7px 10px;min-height:40px}}
 @media(max-width:430px){#project-dual-realms .dual-notes{grid-template-columns:1fr}#project-dual-realms .dual-doc-grid{grid-template-columns:1fr}#project-dual-realms .dual-doc-preview{max-width:150px}#project-dual-realms .dual-architecture-grid{grid-template-columns:1fr}#project-dual-realms .dual-board-list img{max-height:230px}#project-dual-realms .dual-stats>div{padding:8px}}
+
+/* Samples library: curated evidence, filterable by professional competency. */
+#samples .page-heading{padding-bottom:8px}
+#samples .page-heading .lead{max-width:76ch;margin-bottom:16px}
+#samples .samples-filterbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+#samples .samples-filters{display:flex;flex-wrap:wrap;gap:8px}
+#samples .sample-filter{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);padding:8px 13px;font-size:.86rem;font-weight:500;line-height:1.35;transition:background .18s,border-color .18s,color .18s}
+#samples .sample-filter:hover{border-color:var(--accent);color:var(--text)}
+#samples .sample-filter[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#30283e}
+#samples .samples-count{margin:0;color:var(--muted);font-size:.82rem}
+#samples .samples-library{gap:16px}
+#samples .sample-evidence{min-height:218px;padding:19px;gap:0;text-align:left}
+#samples .sample-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:17px}
+#samples .sample-top small{margin:0;color:var(--muted);font-size:.67rem;letter-spacing:.065em;text-transform:uppercase;line-height:1.4}
+#samples .sample-icon{flex:none;color:var(--accent);font-size:1.15rem;line-height:1}
+#samples .sample-discipline{color:var(--accent);font-size:.79rem;line-height:1.4;margin:0 0 6px;font-weight:500}
+#samples .sample-evidence h3{font-size:1.34rem;line-height:1.25;margin:0 0 8px;letter-spacing:-.025em}
+#samples .sample-description{font-size:.88rem;line-height:1.55;margin:0 0 16px}
+#samples .sample-evidence .action{padding-top:2px}
+#heli-robot,#heli-ai{scroll-margin-top:clamp(100px,13vw,145px)}
+/* Dual Realms: left-aligned prose and captions; preserve centered flow labels. */
+#project-dual-realms .dual-panel>h3,#project-dual-realms .dual-panel>h4,#project-dual-realms .dual-panel p,#project-dual-realms .dual-section>p,#project-dual-realms .case-rolebox,#project-dual-realms .case-credits,#project-dual-realms .dual-figure figcaption{text-align:left}
+#project-dual-realms .dual-flow-figure figcaption{text-align:center}
+@media(min-width:701px) and (max-width:950px){#samples .samples-library{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#samples .samples-filterbar{align-items:flex-start;flex-direction:column;gap:10px}#samples .sample-filter{font-size:.8rem;padding:8px 10px}#samples .sample-evidence{min-height:0;padding:16px}#samples .sample-top{margin-bottom:10px}}
